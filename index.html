@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ventas de carros AF</title>
+  <meta name="description" content="Ventas de carros AF: encuentra tu próximo vehículo nuevo o usado.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg sticky-top bg-body-tertiary shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#inicio"><i class="bi bi-car-front-fill text-danger"></i> Ventas de carros <span class="text-danger">AF</span></a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        <li class="nav-item"><a class="nav-link" href="#catalogo">Catálogo</a></li>
+        <li class="nav-item"><a class="nav-link" href="#financiacion">Financiación</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+        <li class="nav-item"><button class="btn btn-outline-danger btn-sm" id="btnFavs"><i class="bi bi-heart-fill"></i> Favoritos <span class="badge bg-danger" id="favCount">0</span></button></li>
+        <li class="nav-item"><button class="btn btn-sm btn-outline-secondary" id="btnTema" title="Cambiar tema"><i class="bi bi-moon-stars"></i></button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header id="inicio" class="hero text-white d-flex align-items-center">
+  <div class="container py-5">
+    <h1 class="display-4 fw-bold">Encuentra el carro de tus sueños</h1>
+    <p class="lead">Vehículos nuevos y usados, revisados y con garantía. <span id="contadorHero" class="fw-bold"></span></p>
+    <a href="#catalogo" class="btn btn-danger btn-lg">Ver catálogo</a>
+  </div>
+</header>
+
+<section class="container my-5" id="catalogo">
+  <h2 class="fw-bold mb-4">Catálogo</h2>
+  <div class="row g-2 mb-4">
+    <div class="col-md-3"><input id="fBuscar" class="form-control" placeholder="Buscar marca o modelo..."></div>
+    <div class="col-6 col-md-2"><select id="fMarca" class="form-select"><option value="">Todas las marcas</option></select></div>
+    <div class="col-6 col-md-2"><select id="fTipo" class="form-select"><option value="">Todos los tipos</option></select></div>
+    <div class="col-6 col-md-2"><select id="fEstado" class="form-select"><option value="">Nuevo / Usado</option><option>Nuevo</option><option>Usado</option></select></div>
+    <div class="col-6 col-md-3"><select id="fOrden" class="form-select">
+      <option value="">Ordenar por...</option><option value="precioAsc">Precio: menor a mayor</option><option value="precioDesc">Precio: mayor a menor</option><option value="anioDesc">Más recientes</option><option value="kmAsc">Menor kilometraje</option></select></div>
+    <div class="col-12">
+      <label class="form-label mb-0">Precio máximo: <strong id="lblPrecio"></strong></label>
+      <input type="range" class="form-range" id="fPrecio">
+    </div>
+  </div>
+  <div id="resultados" class="text-muted mb-2"></div>
+  <div class="row g-4" id="grid"></div>
+  <div id="vacio" class="text-center py-5 d-none"><i class="bi bi-emoji-frown display-4"></i><p class="mt-2">No encontramos carros con esos filtros.</p><button class="btn btn-outline-danger" id="btnLimpiar">Limpiar filtros</button></div>
+</section>
+
+<section class="bg-body-tertiary py-5" id="financiacion">
+  <div class="container">
+    <h2 class="fw-bold mb-4">Calculadora de financiación</h2>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <label class="form-label">Precio del carro (COP)</label>
+        <input type="number" id="cPrecio" class="form-control mb-3" value="60000000">
+        <label class="form-label">Cuota inicial: <strong id="lblInicial">20%</strong></label>
+        <input type="range" id="cInicial" class="form-range" min="0" max="80" value="20">
+        <label class="form-label">Plazo: <strong id="lblPlazo">48 meses</strong></label>
+        <input type="range" id="cPlazo" class="form-range" min="12" max="84" step="12" value="48">
+        <label class="form-label">Tasa mensual (%)</label>
+        <input type="number" id="cTasa" class="form-control" value="1.5" step="0.1">
+      </div>
+      <div class="col-md-6">
+        <div class="card text-center h-100"><div class="card-body d-flex flex-column justify-content-center">
+          <p class="mb-1 text-muted">Cuota mensual estimada</p>
+          <h2 class="text-danger fw-bold" id="rCuota">$0</h2>
+          <p class="mb-0">A financiar: <strong id="rFinanciar">$0</strong></p>
+          <p>Total a pagar: <strong id="rTotal">$0</strong></p>
+          <small class="text-muted">Valores aproximados, sujetos a aprobación.</small>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container my-5" id="contacto">
+  <h2 class="fw-bold mb-4">Contáctanos</h2>
+  <div class="row g-4">
+    <div class="col-md-6">
+      <form id="formContacto" class="needs-validation" novalidate>
+        <input class="form-control mb-3" id="cNombre" placeholder="Tu nombre" required minlength="3">
+        <input class="form-control mb-3" id="cTel" placeholder="Teléfono" required pattern="[0-9+ ]{7,15}">
+        <textarea class="form-control mb-3" id="cMsg" rows="4" placeholder="¿Qué carro te interesa?" required></textarea>
+        <button class="btn btn-danger"><i class="bi bi-whatsapp"></i> Enviar por WhatsApp</button>
+      </form>
+    </div>
+    <div class="col-md-6">
+      <ul class="list-unstyled fs-5">
+        <li><i class="bi bi-geo-alt text-danger"></i> Manizales, Caldas</li>
+        <li><i class="bi bi-telephone text-danger"></i> +57 300 000 0000</li>
+        <li><i class="bi bi-envelope text-danger"></i> contacto@ventasdecarrosaf.com</li>
+        <li><i class="bi bi-clock text-danger"></i> Lun–Sáb 8am–6pm</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-dark text-white-50 text-center py-4">
+  <p class="mb-0">&copy; <span id="anio"></span> Ventas de carros AF. Todos los derechos reservados.</p>
+</footer>
+
+<div class="modal fade" id="modalCarro" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content" id="modalBody"></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
